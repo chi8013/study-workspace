@@ -10,7 +10,7 @@ def ready(url):
         with opener.open(url + "/openapi.json", timeout=1) as r:
             spec = json.load(r)
         if (
-            spec["info"]["title"] != "拾知"
+            spec["info"]["title"] != "学习平台"
             or spec["info"]["version"] != "1.10"
             or not {"/banks/import", "/study", "/terms", "/ai", "/plan"}
             <= spec["paths"].keys()
@@ -62,25 +62,25 @@ def launch():
         break
     else:
         raise RuntimeError("没有可用的本地端口")
-    print("拾知地址", url, flush=True)
+    print("本机服务地址", url, flush=True)
     edge = (
         Path(os.environ["ProgramFiles(x86)"]) / "Microsoft/Edge/Application/msedge.exe"
     )
-    native=Path('native/bin/Untitled/Shizhi.exe').resolve()
+    native=Path('native/bin/Untitled/StudyWindow.exe').resolve()
     if native.exists():
-        subprocess.Popen([str(native),url,str(Path(os.environ.get('SHIZHI_HOME','data')).resolve()/'webview2')])
+        subprocess.Popen([str(native),url,str(Path(os.environ.get('STUDY_HOME','data')).resolve()/'webview2')])
     elif edge.exists():
         try:
             from viewer import run
 
-            run(url, Path(os.environ.get("SHIZHI_HOME", "data")).resolve() / "viewer")
+            run(url, Path(os.environ.get("STUDY_HOME", "data")).resolve() / "viewer")
         except Exception as exc:
             print("桌面播放连接不可用", exc)
             subprocess.Popen([str(edge), "--app=" + url, "--window-size=1440,900"])
     else:
         webbrowser.open(url)
     if service:
-        print("拾知已启动。关闭此窗口可停止本机服务。")
+        print("本机服务已启动。关闭此窗口可停止本机服务。")
         try:
             service.wait()
         except KeyboardInterrupt:

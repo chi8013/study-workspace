@@ -15,11 +15,11 @@ async function api(url,body,method=body===undefined?'GET':'POST'){
 function modal(t,h){if($('#toast'))document.body.append($('#toast'));D.innerHTML=`<div class="line"><h2>${t}</h2>${B(I('close'),'D.close()')}</div>`+h;D.showModal()}
 function get(id){return rows.find(x=>x.id==id)}
 function list(k){return rows.filter(x=>x.kind==k)}
-function english(x){return x.kind=='card'&&x.tags?.includes('拾知英语')}
+function english(x){return x.kind=='card'&&x.tags?.includes('英语研习')}
 async function refresh(){
  let [a,b,c,d]=await Promise.all([api('items?limit=500'),api('plan?limit=500'),api('calendar?days=7'),api('ai')])
  let all=a.items;while(all.length<a.total){let z=await api('items?limit=500&offset='+all.length);if(!z.items.length)break;all.push(...z.items)}
- rows=all;plan=b;cal=c;ai=d;engID=list('course').find(x=>x.tags?.includes('拾知英语'))?.id
+ rows=all;plan=b;cal=c;ai=d;engID=list('course').find(x=>x.tags?.includes('英语研习'))?.id
 }
 async function go(i=tab,course=''){
  D.close();tab=i;activeCourse=course;await Promise.all([refresh(),loadTerms(),loadStudy()]);draw()
@@ -77,11 +77,11 @@ let grades=['答错','看过答案','独立答对','熟练']
 function reviews(){return `<section class="glass"><div class="line"><h2>到期 ${plan.due} 张</h2>${plan.due?B('开始复习','practice()','dark'):B('新建记忆卡',"editor('card')")}</div><p>今天练习 ${plan.today} 次 · 独立答对 ${plan.correct} 次 · 共 ${plan.seconds} 秒</p><div class="stack"><h3>知识点掌握度</h3>${plan.topics.map(t=>`<div class="entry line">${esc(get(t.course)?.title)} / ${esc(t.topic)}<span>已练 ${t.reviewed}/${t.total}　${t.mastery==null?'暂无评分':t.mastery+'%'}</span></div>`).join('')}<h3>练习卡</h3>${rows.filter(x=>x.due).map(entry).join('')}</div></section>`}
 function engList(i){return [...rows.filter(x=>english(x)&&x.topic==modes[i]),...seeds.filter(x=>x.topic==modes[i]&&!rows.some(y=>english(y)&&y.source==x.title))]}
 function eng(){return mode===3?readingRoom():deckView()}
-async function ensureEn(){if(!engID)engID=(await api('items',{kind:'course',title:'英语研习',tags:['拾知英语']})).id;return engID}
+async function ensureEn(){if(!engID)engID=(await api('items',{kind:'course',title:'英语研习',tags:['英语研习']})).id;return engID}
 function editEn(id=''){
  let x=get(id)
  modal('英语背诵内容',`<form><select name="topic">${modes.map((v,i)=>`<option ${(x?x.topic==v:i==mode)?'selected':''}>${v}</option>`).join('')}</select><label>英文原文<textarea required name="question">${esc(x?.question)}</textarea></label><label>中文释义或作文标题<input required name="answer" value="${esc(x?.answer)}"></label><label>例句、出处或提纲<textarea name="notes">${esc(x?.notes)}</textarea></label><button class="dark">保存</button></form>`)
- $('dialog form').onsubmit=async e=>{e.preventDefault();let v=Object.fromEntries(new FormData(e.target));mode=modes.indexOf(v.topic);if(mode<3){bookIndex[mode]='all';deckKind='all';deckFilter=''}await api(id?'items/'+id:'items?parent='+await ensureEn(),{...v,kind:'card',title:(mode==3?v.answer:v.question).slice(0,195),tags:['拾知英语'],source:x?.source||''},id?'PUT':'POST');go(5)}
+ $('dialog form').onsubmit=async e=>{e.preventDefault();let v=Object.fromEntries(new FormData(e.target));mode=modes.indexOf(v.topic);if(mode<3){bookIndex[mode]='all';deckKind='all';deckFilter=''}await api(id?'items/'+id:'items?parent='+await ensureEn(),{...v,kind:'card',title:(mode==3?v.answer:v.question).slice(0,195),tags:['英语研习'],source:x?.source||''},id?'PUT':'POST');go(5)}
 }
 let queue=[],at,started,sentence,whole,sessionTab
 function startEnglish(i,j){mode=i;tab=5;bar();queue=engList(i);if(j!=null)queue=[queue[j]];else if(i<3)queue=studyBatch();if(!queue.length)return go(5);begin()}
@@ -102,7 +102,7 @@ window.reveal=()=>{let value=$('#typed').value;$('#solution').innerHTML=`<div cl
 }
 let saving=false
 async function grade(n){if(saving)return;saving=true
-try{let x=queue[at];if(!x.id){x=queue[at]=rows.find(y=>english(y)&&y.topic===x.topic&&cleanTerm(y.question)===cleanTerm(x.question))||await api('items?parent='+await ensureEn(),{...x,tags:['拾知英语'],source:x.title})}
+try{let x=queue[at];if(!x.id){x=queue[at]=rows.find(y=>english(y)&&y.topic===x.topic&&cleanTerm(y.question)===cleanTerm(x.question))||await api('items?parent='+await ensureEn(),{...x,tags:['英语研习'],source:x.title})}
 let updated=await api('items/'+x.id+'/reviews?version='+encodeURIComponent(x.updated),{grade:n,seconds:Math.min(86400,Math.round((Date.now()-started)/1000)),notes:$('#typed').value})
 if(english(x)&&n<2&&sessionTab===5&&x.topic!=='作文'&&!x.repeated&&queue.length>1){
  queue.splice(Math.min(queue.length,at+4),0,{...updated,repeated:true})

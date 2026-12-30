@@ -5,11 +5,11 @@ using System.Text.RegularExpressions;
 using System.Diagnostics;
 using J=System.Text.Json.JsonSerializer;
 
-partial class Shizhi : Form {
+partial class StudyWindow : Form {
     [STAThread] static void Main(string[] args){
         ApplicationConfiguration.Initialize();
         if(args.Length!=2 || !Regex.IsMatch(args[0],@"^http://127\.0\.0\.1:\d+$")) return;
-        Application.Run(new Shizhi(args[0],args[1]));
+        Application.Run(new StudyWindow(args[0],args[1]));
     }
     readonly WebView2 home=new(), video=new(), account=new(), search=new();
     readonly Panel top=new(){Dock=DockStyle.Top,Height=52,BackColor=Color.White,Visible=false};
@@ -28,12 +28,12 @@ partial class Shizhi : Form {
         var b=new Button{Text=title,Left=left,Width=139,Top=7,Height=38,FlatStyle=FlatStyle.Flat,BackColor=Color.AliceBlue,ForeColor=Color.RoyalBlue};
         b.FlatAppearance.BorderSize=0;b.Click+=handler;top.Controls.Add(b);return b;
     }
-    public Shizhi(string url,string profile){
+    public StudyWindow(string url,string profile){
         root=url;Text=string.Empty;ShowIcon=false;Size=new Size(1440,900);MinimumSize=new Size(900,620);
         StartPosition=FormStartPosition.CenterScreen;Font=new Font("Microsoft YaHei UI",10);
         foreach(var w in new[]{home,video,account,search}){Controls.Add(w);w.Dock=DockStyle.Fill;w.Visible=false;}
         Controls.Add(coach);Controls.Add(top);top.Controls.Add(info);
-        ActionButton("←  返回拾知",10,async (_,_)=>await Back());
+        ActionButton("←  返回课程",10,async (_,_)=>await Back());
         ActionButton("B 站账号",159,(_,_)=>Login());
         assist=ActionButton("随堂问答",310,(_,_)=>ToggleCoach());
         addPreview=ActionButton("＋ 加入课程",310,async (_,_)=>{
@@ -86,13 +86,13 @@ partial class Shizhi : Form {
                     if(e.TryGetWebMessageAsString()!=session)return;
                     ready=true;
                     await home.ExecuteScriptAsync($"window.watchTick?.({J.Serialize(session)},0,true,true)");
-                    info.Text="本集已完成，返回拾知查看练习";
+                    info.Text="本集已完成，返回课程查看练习";
                 }catch(Exception){ready=false;}
             };
             await InitCoach(env);
             home.Visible=true;home.Source=new Uri(root);
             clock.Tick+=async (_,_)=>await Poll();clock.Start();
-          }catch(Exception e){MessageBox.Show(e.Message,"拾知启动失败");Close();}
+          }catch(Exception e){MessageBox.Show(e.Message,"启动失败");Close();}
         };
     }
     void External(string url)=>Process.Start(new ProcessStartInfo(url){UseShellExecute=true});
@@ -173,8 +173,8 @@ partial class Shizhi : Form {
         var state=await video.ExecuteScriptAsync(@"(()=>{
           let v=document.querySelector('#bilibili-player video, .bpx-player-video-wrap video');
           if(!v||v.readyState<1||!Number.isFinite(v.duration))return null;
-          if(!v.dataset.shizhi){
-            v.dataset.shizhi='1';v.addEventListener('ended',()=>{v.dataset.studyFinished='1';window.chrome.webview.postMessage('"+token+@"')},{once:true});
+          if(!v.dataset.studyBound){
+            v.dataset.studyBound='1';v.addEventListener('ended',()=>{v.dataset.studyFinished='1';window.chrome.webview.postMessage('"+token+@"')},{once:true});
             if("+start+@">0 && "+start+@"<v.duration-1)v.currentTime="+start+@";
             return null
           }
@@ -189,7 +189,7 @@ partial class Shizhi : Form {
         if(token!=session)return;
         info.Text=$"第 {part} 集     "+J.Deserialize<string>(status);
         if(vals[1].GetBoolean()&&!ready){
-            ready=true; info.Text+="    返回拾知查看练习";
+            ready=true; info.Text+="    返回课程查看练习";
         }
     }
     async Task Poll(){

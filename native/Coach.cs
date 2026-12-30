@@ -6,7 +6,7 @@ using System.Text;
 using System.Text.Json;
 using J=System.Text.Json.JsonSerializer;
 
-partial class Shizhi {
+partial class StudyWindow {
     readonly WebView2 coach=new(){Dock=DockStyle.Right,Width=375,Visible=false};
     Button assist;
     string lecture="{}", coachToken="";

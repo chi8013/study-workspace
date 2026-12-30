@@ -72,7 +72,7 @@ async function wordBox(text,area,start,end,words){
  add.disabled=true
  try{
  let old=rows.find(x=>english(x)&&x.topic===modes[i]&&cleanTerm(x.question)===cleanTerm(text))
- let item={kind:'card',question:text,answer:field.value.trim(),topic:modes[i],title:text.slice(0,180),notes:context===text?'':context.slice(0,1500),tags:['拾知英语','阅读摘录'],source:'阅读摘录'}
+ let item={kind:'card',question:text,answer:field.value.trim(),topic:modes[i],title:text.slice(0,180),notes:context===text?'':context.slice(0,1500),tags:['英语研习','阅读摘录'],source:'阅读摘录'}
  if(old){
  if(old.tags.includes('阅读摘录'))return notify('已在阅读摘录中')
  for(let k of ['question','answer','title','notes','source','chapter','solution','cause'])item[k]=old[k]
@@ -113,7 +113,7 @@ async function savePhrase(b){
  await refresh()
  }
  if(!existing){
- await api('items?parent='+await ensureEn(),{kind:'card',title:q.slice(0,180),topic:'短语',question:q,answer:b.dataset.cn,notes:b.parentElement.querySelector('p').textContent,tags:['拾知英语','阅读摘录'],source:'阅读摘录'})
+ await api('items?parent='+await ensureEn(),{kind:'card',title:q.slice(0,180),topic:'短语',question:q,answer:b.dataset.cn,notes:b.parentElement.querySelector('p').textContent,tags:['英语研习','阅读摘录'],source:'阅读摘录'})
  await refresh()
  }
  bookIndex[1]='mine';b.textContent='已加入'

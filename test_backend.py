@@ -4,7 +4,7 @@ from PIL import Image, ImageDraw, ImageFont
 from fastapi.testclient import TestClient
 
 tmp = tempfile.TemporaryDirectory()
-os.environ["SHIZHI_HOME"] = tmp.name
+os.environ["STUDY_HOME"] = tmp.name
 import main
 from capture import save
 

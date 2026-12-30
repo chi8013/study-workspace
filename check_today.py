@@ -13,7 +13,7 @@ with tempfile.TemporaryDirectory() as d, sync_playwright() as pw:
             "--log-level",
             "warning",
         ],
-        env=dict(os.environ, SHIZHI_HOME=d, DEEPSEEK_API_KEY=""),
+        env=dict(os.environ, STUDY_HOME=d, DEEPSEEK_API_KEY=""),
     )
     try:
         b = pw.chromium.launch(channel="msedge", headless=True)

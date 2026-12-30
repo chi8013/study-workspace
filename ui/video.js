@@ -57,14 +57,14 @@ function selectBV(bv,title){
  form.requestSubmit()
 }
 function biliAccount(){
- modal('B 站账号',`<div class="stack"><p>登录后，从拾知打开完整版即可使用 B 站账号。登录状态由拾知专用的 Edge 配置保存，与日常浏览器分开。</p>
+ modal('B 站账号',`<div class="stack"><p>登录后，从应用内打开完整版即可使用 B 站账号。登录状态由应用专用的 Edge 配置保存，与日常浏览器分开。</p>
  <a class="biliLogin" target="_blank" rel="noopener noreferrer" href="https://passport.bilibili.com/login" id="loginBV">打开 B 站官方登录页</a>
  <a target="_blank" rel="noopener noreferrer" href="https://www.bilibili.com/">查看账号或在头像菜单退出</a>
  <label>默认播放方式<select id="preferredBV"><option value="full">B 站完整版 · 独立窗口</option><option value="embed">内嵌播放器 · 快速预览</option></select></label>
  <small>仅在 B 站官方页面扫码或输入账号信息。选择登录会默认使用完整版，可随时切换。</small></div>`)
  const choice=$('#preferredBV')
  if(window.nativeStudy){
- choice.options[0].text='拾知内播放 · B 站完整版'
+ choice.options[0].text='应用内播放 · B 站完整版'
  $('#loginBV').nextElementSibling.onclick=e=>{e.preventDefault();chrome.webview.postMessage(['account'])}
  }
  choice.value=localStorage.biliMode||(window.nativeStudy?'full':'embed')

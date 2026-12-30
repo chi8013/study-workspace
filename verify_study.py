@@ -3,7 +3,7 @@ from uuid import uuid4
 from fastapi.testclient import TestClient
 
 with tempfile.TemporaryDirectory() as folder:
-    os.environ.update(SHIZHI_HOME=folder, DEEPSEEK_API_KEY="")
+    os.environ.update(STUDY_HOME=folder, DEEPSEEK_API_KEY="")
     import main
 
     with TestClient(main.app) as c:

@@ -1,4 +1,4 @@
-"""拾知 · single-user local learning API."""
+"""single-user local learning API."""
 
 import json
 import os
@@ -19,10 +19,10 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from attachments import LIMIT, index
 
-HOME = Path(os.getenv("SHIZHI_HOME") or Path(__file__).parent / "data")
+HOME = Path(os.getenv("STUDY_HOME") or Path(__file__).parent / "data")
 HOME.mkdir(parents=True, exist_ok=True)
 DB = HOME / "study.db"
-app = FastAPI(title="拾知", version="1.10", docs_url=None, redoc_url=None)
+app = FastAPI(title="学习平台", version="1.10", docs_url=None, redoc_url=None)
 app.add_middleware(
     TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost", "testserver"]
 )
@@ -161,6 +161,9 @@ def one(c, key):
 def unpack(r):
     x = dict(r)
     x.update(json.loads(x.pop("body")))
+    # Normalize the legacy English deck tag without rewriting stored records.
+    if "tags" in x:
+        x["tags"] = ["英语研习" if t == "\u62fe\u77e5英语" else t for t in x["tags"]]
     return x
 
 
@@ -351,7 +354,7 @@ def review(key: str, attempt: Attempt, version: str):
         gap = min(525600, [10, 60, max(1440, x["gap"] * 2), max(4320, x["gap"] * 3)][g])
         stamp = now()
         due = (datetime.fromisoformat(stamp) + timedelta(minutes=gap)).isoformat()
-        if "拾知英语" in x["tags"] and g >= 2:
+        if "英语研习" in x["tags"] and g >= 2:
             # First recall is due at the next local calendar day, even for easy cards.
             if x["streak"] == 0:
                 gap = 1440
@@ -383,7 +386,7 @@ def plan(course: str | None = None, limit: int = Query(20, ge=1, le=500)):
         due = []
         later = []
         for x in rows:
-            if not x["due"] or ("拾知英语" in x["tags"] and x["score"] is None and "阅读摘录" not in x["tags"]):
+            if not x["due"] or ("英语研习" in x["tags"] and x["score"] is None and "阅读摘录" not in x["tags"]):
                 continue
             topics[x["course"], x["topic"]].append(x["score"])
             if x["due"] > stamp:

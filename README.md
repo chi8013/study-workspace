@@ -15,7 +15,7 @@ py -3.14 -m venv .venv
 打开 http://127.0.0.1:8765/ 。新建“计算机网络”课程，选择“网络层 / IPv4 子网划分”开始本地练习。无需配置模型密钥。完整桌面视频功能需要 WebView2 和 .NET 9 SDK，首次运行以下命令构建窗口。
 
 ```powershell
-dotnet build native/Shizhi.csproj -o native/bin/Untitled
+dotnet build native/StudyWindow.csproj -o native/bin/Untitled
 .\.venv\Scripts\python.exe app.py
 ```
 

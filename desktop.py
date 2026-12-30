@@ -50,7 +50,7 @@ def install(app, db, home, now, fail):
             fail("请检查 API Key 格式")
         tmp = secret.with_suffix("." + uuid4().hex)
         tmp.write_bytes(
-            win32crypt.CryptProtectData(key.encode(), "Shizhi", None, None, None, 1)
+            win32crypt.CryptProtectData(key.encode(), "StudyWindow", None, None, None, 1)
         )
         tmp.replace(secret)
         return {"saved": True}
@@ -94,7 +94,7 @@ def install(app, db, home, now, fail):
         messages = [
             dict(
                 role="system",
-                content="你是拾知学习助手。默认用中文，结合学生的问题讲清原理和例子，英语练习时保留英文原句。不要声称读过未提供的文件。",
+                content="你是学习助手。默认用中文，结合学生的问题讲清原理和例子，英语练习时保留英文原句。不要声称读过未提供的文件。",
             )
         ]
         for r in previous[-8:]:

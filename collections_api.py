@@ -149,7 +149,7 @@ def install(app, m):
             res = httpx.get(
                 "https://api.github.com/search/repositories",
                 params={"q": q.strip()[:100], "per_page": 8},
-                headers={"User-Agent": "Shizhi"},
+                headers={"User-Agent": "StudyWindow"},
                 timeout=8,
                 trust_env=False,
             )
@@ -206,7 +206,7 @@ def install(app, m):
                     (
                         r["id"]
                         for r in cards
-                        if r["kind"] == "course" and "拾知英语" in r["tags"]
+                        if r["kind"] == "course" and "英语研习" in r["tags"]
                     ),
                     None,
                 )
@@ -220,7 +220,7 @@ def install(app, m):
                 if valid and commit and not course:
                     course = m.create(
                         c,
-                        m.Course(kind="course", title="英语研习", tags=["拾知英语"]),
+                        m.Course(kind="course", title="英语研习", tags=["英语研习"]),
                         None,
                     )["id"]
             new = []
@@ -243,7 +243,7 @@ def install(app, m):
                                 **x,
                                 kind="card",
                                 title=x["question"][:150],
-                                tags=["拾知英语"],
+                                tags=["英语研习"],
                             ),
                             course,
                         )
