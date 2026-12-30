@@ -1,0 +1,28 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>随堂问答</title>
+<style>
+:root{color-scheme:light dark;font:15px/1.65 "Microsoft YaHei UI",sans-serif;--blue:#0b72ea;--soft:#8394ae1c;--muted:#637188}
+body{margin:0;padding:18px;background:linear-gradient(145deg,#658dff18,transparent 42%),Canvas;min-height:100vh;box-sizing:border-box}
+@media(prefers-color-scheme:dark){:root{--muted:#aab8cf;--blue:#196dd8}}
+header,.row{display:flex;align-items:center;justify-content:space-between;gap:7px}
+h2{font-size:19px;margin:0}button,textarea{color:inherit;font:inherit;border:1px solid #8793ab35;border-radius:14px;background:var(--soft);padding:8px 11px}
+button{cursor:pointer;font-size:14px}button:hover{filter:brightness(1.1)}button:disabled{opacity:.55;cursor:wait}
+textarea{box-sizing:border-box;width:100%;resize:vertical;margin:6px 0}
+.primary{background:var(--blue);color:white;flex:1;font-weight:600}
+small,#state,summary{font-size:13px;color:var(--muted)}#lesson{margin:14px 0;overflow-wrap:anywhere}
+#state{margin:8px 0}#photo{width:100%;border-radius:12px}
+#reply{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.85;margin:12px 0;user-select:text}
+details{margin:12px 0}summary{cursor:pointer}
+#history button{width:100%;text-align:left;margin:5px 0;overflow-wrap:anywhere}
+</style>
+<link rel="stylesheet" href="/bloom.css"><style>body{background:#fffaf9;--muted:#726179;--soft:#8054960c}body .primary{background:#563667}</style><header><h2>随堂问答</h2><button onclick="post('hide')">收起 ›</button></header>
+<div id="lesson"></div>
+<div class="row"><button class="primary act" onclick="capture(true)">讲解这一帧</button><button class="act" onclick="capture(false)">截取并核对</button></div>
+<small>讲解会暂停播放，将课程信息、识别文字和问题发给 DeepSeek，按用量计费。截图仅本机处理。</small>
+<div id="state" role="status">也可以直接输入问题。</div>
+<details id="source"><summary>画面与文字 · 可修正</summary><img hidden id="photo"><textarea id="extract" rows="5" maxlength="4500" placeholder="粘贴板书、字幕或笔记"></textarea></details>
+<button id="jump" hidden onclick="post('seek',String(point))"></button>
+<div id="reply"></div>
+<textarea id="question" maxlength="1500" rows="3" placeholder="这里为什么要这样算？回车发送"></textarea>
+<div class="row"><button class="act" onclick="ask(true)">考考我</button><button class="act primary" onclick="ask(false)">发送</button></div>
+<details><summary>本集疑问与回看</summary><div id="history"></div></details>
+<script src="/coach.js"></script></html>

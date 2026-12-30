@@ -1,0 +1,30 @@
+.deck{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:18px;margin:16px 0}
+.deckTop{margin-top:22px;flex-wrap:wrap;font-size:13px;color:var(--sub)}
+.deckTop input{max-width:240px}
+.miniCard{border-radius:22px;background:var(--paper);box-shadow:0 5px 18px #1834530b;border:1px solid var(--line);min-width:0;overflow:hidden}
+.miniCard footer{display:flex;justify-content:space-between;padding:8px 14px;border-top:1px solid var(--line)}
+.miniCard footer button{font-size:13px;color:var(--blue);background:transparent}
+button.flip{position:relative;display:block;transform-style:preserve-3d;transition:transform .34s ease;width:100%;height:159px;padding:0;white-space:normal;overflow:visible;background:transparent;color:inherit;box-shadow:none}
+button.flip.reverse{transform:rotateY(180deg)}
+.flip span{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:safe center;overflow:auto;padding:16px 20px;font-size:18px;line-height:1.45;backface-visibility:hidden;overflow-wrap:anywhere}
+.flip span[lang=en]{font-family:Georgia,serif;font-size:23px;font-weight:400}
+.flip span+span{transform:rotateY(180deg)}
+.flip small{display:block;color:var(--sub);font-size:13px;margin-top:10px}
+section.studyCard{max-width:510px;margin:4vh auto;padding:24px}
+.studyCard .flip{height:210px;margin:14px 0;background:var(--wash);border-radius:20px}
+.studyCard .flip span{font-size:23px}
+.studyCard textarea{width:100%;min-height:64px}
+.studyCard #solution{margin-top:12px;overflow-wrap:anywhere}
+@media(prefers-reduced-motion:reduce){button.flip{transition:none}}
+
+.studyModes,.readingLayout{margin:20px 0;gap:18px;flex-wrap:wrap}
+.studyModes button{margin:3px}
+.readingLayout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(320px,1fr);align-items:start}
+.readingLayout article select{width:100%;margin-bottom:12px;font-size:16px}
+.passage{font:21px/1.85 Georgia,serif;white-space:pre-line;overflow-wrap:anywhere}
+.readingPanel{padding:18px;border-radius:20px;background:var(--wash);line-height:1.85;min-height:300px}
+.readingPanel .row{margin-bottom:20px}
+.readingPanel button{margin:2px}
+#dictation{min-height:260px;width:100%;line-height:1.65;margin-bottom:12px}
+.readingAnalysis,#checked{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:990px){.readingLayout{grid-template-columns:1fr}}

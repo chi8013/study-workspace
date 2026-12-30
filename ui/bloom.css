@@ -1,0 +1,75 @@
+/* Light stationery palette, shared by the desktop and lesson panel */
+:root{
+ color-scheme:light;--paper:#fffefd;--ink:#302739;--sub:#75697e;--line:#58416a1c;--wash:#7955900d;
+ --blue:#7440ac;--surface:#fffdfaf2;--lens:#ffffff90;--rim:#ffffffcd;--glint:#ffffffa8;--shade:#5e395d0d;
+ --plum:#4a3256;--petal:#fcdfeb;--leaf:#dff2e9;--iris:#ede6fc
+}
+body{color:var(--ink);background:
+ radial-gradient(ellipse at 0 3%,#e6d6fc,transparent 43%),
+ radial-gradient(ellipse at 92% 0,#ffe3e7,transparent 49%),
+ radial-gradient(ellipse at 12% 105%,#d3f1e6,transparent 40%),#faf2ea}
+nav,#workspace,dialog,header aside,#mini{box-shadow:inset 0 0 0 1px #fff9,0 10px 32px #613d620b}
+nav{--blue:#714199;--sub:#6e6078;--lens:#ffffff6b;background:#fffaf95c;backdrop-filter:blur(22px)}
+nav button svg{color:#79648a}
+nav button:nth-of-type(3n) svg{color:#a94075}
+nav button:nth-of-type(4n) svg{color:#327868}
+nav button.active,nav .search,#mini,header aside{--lens:#ffffffad;background:var(--lens);box-shadow:inset 0 0 0 1px #ffffffad,0 3px 9px #49294709}
+nav button.active,nav button.active svg{color:#64318c}
+nav .avatar{background:#ebc5e0;color:#653052}
+#workspace{background:#fffdfbed;backdrop-filter:blur(25px)}
+header{color:var(--plum)}
+main button:hover,dialog button:hover{background-color:#8f63ac17}
+body .dark,body button.dark,.learn button.dark{background:#563667;color:#fff;border:0;box-shadow:none;border-radius:16px}
+body button.dark:hover{background:#76468e}
+body .dark:before,body .dark:after{display:none}
+body input:focus,body textarea:focus,body select:focus,body button:focus-visible{outline:3px solid #ad86e758}
+input,select,textarea{accent-color:var(--blue)}
+main>.glass>.row.wrap,.seg{background:var(--iris);box-shadow:none}
+.seg .chosen,main>.glass>.row.wrap .active{background:#fff;color:#67388d}
+dialog{background:#fffdfbfa}dialog::backdrop{background:#36203835}
+#mini{background:linear-gradient(145deg,#fff1f5,#f4edff);border:1px solid #7133880b}
+.hero .studioLinks button:nth-child(2){background:var(--petal);color:#913765}
+.hero .studioLinks button:nth-child(3){background:var(--leaf);color:#276558}
+#agenda .agcheck{color:#81469b;background:var(--iris)}
+#agenda .finished .agcheck{background:var(--leaf);color:#276558}
+#agenda section:last-child button.dark{background:#eae0fc;color:#633c90}
+#studio .modeBar button.dark{background:var(--iris);color:#683896}
+#studio .modeBar select{border-color:var(--line);background:transparent}
+#studio .pomPanel{padding:clamp(12px,2vw,27px);background:linear-gradient(105deg,#f0e8ff,#fff0f4 65%,#fff3e8);border-radius:28px;gap:clamp(18px,3vw,46px)}
+#studio .pomDigits{background:transparent;padding:0;flex-basis:41%}
+#studio .pomDigits svg{isolation:isolate}
+#studio .pomDigits svg>g{mix-blend-mode:multiply!important}
+#studio .pomDigits text{fill:#462944}
+#studio .pomDigits circle[r="49"]{fill:#b69cc6}
+#studio .pomLabel{color:#693e78;font-weight:600;font-size:15px}
+#studio .pomPanel .studioLinks{margin:14px 0 0}
+#studio .pomPanel button:not(.pomDigits){background:#ffffffa8;color:#543658;border-radius:20px}
+#studio .pomPanel .studioLinks button:first-child{background:#50305f;color:white;padding-inline:20px}
+#studio .topicIntro{background:var(--leaf);border:0}
+#studio .dial{background:conic-gradient(#408774 var(--v),#bedfd4 0)}
+#studio .scratch{background:#f8f4fc;border:0}
+#studio .scratch textarea{background:#fffdfa;border-color:#7853921c}
+#studio .scratch button{color:#693e78;background:#eadff6}
+#studio .studioGrid .studioLinks button:first-child{color:#84345b;background:var(--petal)}
+#studio .sky{background:radial-gradient(ellipse at 50% 35%,#453458,#221c30)}
+#page .courseGrid .shelf>button.chosen{background:var(--iris);border-color:transparent}
+#page .shelf i{background:hsl(var(--h) 58% 89%);color:hsl(var(--h) 41% 32%);box-shadow:inset 3px 0 #48215612}
+#page .vista{background:#efe6ff;color:var(--ink)}
+#page .vista:after{background:linear-gradient(90deg,#fff6f2ec,transparent 85%)}
+#page .vista small{color:#55425e}
+#page .vista button{background:#fffb;color:var(--plum);border:none}
+#page .vista button:first-child{background:var(--plum);color:white}
+#page .filmShelf .unit:nth-child(odd) button.courseThumb,#studio .courseThumb{background:repeating-radial-gradient(ellipse at 96% 150%,transparent 0 13px,#fffa 14px 15px),linear-gradient(135deg,#d8c2fa,#f9c7db)}
+#page .filmShelf .unit:nth-child(even) button.courseThumb{background:repeating-radial-gradient(ellipse at 0 150%,transparent 0 13px,#fffa 14px 15px),linear-gradient(135deg,#f9dfb9,#aaddcf)}
+.courseThumb span,.courseThumb small{background:#3923449c}
+.blue{--accent:#8454c0}
+#page .shelfTabs button.on{color:#713997;border-color:#a478ce}
+@media(forced-colors:active){body,#workspace,nav{background:Canvas;color:CanvasText}}
+
+.dateline{color:#a23b72}
+#mini .now,.current .dayhead strong{background:#a23b72;color:white}
+.current .tracks{background:#a080cb0a}
+.agform input[type=checkbox]{accent-color:var(--blue)}
+#studio .resumeClip .courseThumb small,.filmShelf .courseThumb small{color:white;background:#38233fd6;opacity:1}
+#studio .pomPanel svg>g:last-child{mix-blend-mode:normal!important}
+#studio .pomPanel .pomDigits:hover{background:transparent}

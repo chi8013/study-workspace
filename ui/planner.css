@@ -1,0 +1,17 @@
+#agenda{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,345px),1fr));gap:28px;margin:22px 0 32px}
+#agenda section{min-width:0;border-top:1px solid #8884;padding-top:14px}
+#agenda h3{margin:0}
+.agrow,.agbar{display:flex;align-items:center;gap:8px;margin:10px 0;flex-wrap:wrap}
+.agrow{border-bottom:1px solid #8883;padding-bottom:6px}
+.agrow button.agt{flex:1;min-width:100px;text-align:left;background:none;color:inherit;display:block;white-space:normal;overflow-wrap:anywhere;padding:5px}
+.agrow small,.agform small{display:block;opacity:.72;line-height:1.55}
+.agrow time{font-variant-numeric:tabular-nums;font-size:14px}
+.agrow.finished .agt{text-decoration:line-through;opacity:.6}
+.agbar input,.agform input{width:auto;min-width:0}
+.agbar input[aria-label="名称"]{flex:1}
+.agform input[type=checkbox]{width:17px;height:17px;vertical-align:middle;accent-color:#087aff}
+.agform textarea,.agform select{width:100%;margin:10px 0}
+.agpending{max-height:160px;overflow:auto}
+.agpending label{display:block;margin:6px 0}
+.agedit{border-bottom:1px solid #8884;padding:6px 0}
+#agcontext{margin-top:10px;font-size:14px}

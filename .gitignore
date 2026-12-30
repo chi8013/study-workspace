@@ -1,0 +1,13 @@
+.venv/
+data/
+__pycache__/
+.ruff_cache/
+sample.png
+*.db*
+
+.env*
+*.dpapi
+native/bin/
+native/obj/
+*.zip
+*.log

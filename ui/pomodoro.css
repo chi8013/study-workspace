@@ -1,0 +1,18 @@
+#studio .pomPanel{display:flex;align-items:center;gap:24px;margin:20px 0}
+#studio .pomPanel .studioLinks{margin:8px 0;gap:3px}
+#studio .pomDigits,#pomScreen .pomDigits{isolation:isolate;background:#000;border:0;box-shadow:none;display:block;margin:0;width:100%;padding:4% 6% 2%;border-radius:24px;transform:none;transition:none}
+#studio .pomDigits{flex:0 0 40%;padding:2% 3% 1%}
+.pomDigits svg{display:block;width:100%;height:auto;overflow:visible}
+#pomScreen{position:fixed;inset:0;width:100vw;height:100dvh;background:black;color:white;z-index:99999;display:grid;place-items:center;outline:none}
+#pomScreen .pomDigits{width:min(88vw,185vh);padding:0;cursor:pointer}
+#pomScreen .pomDigits svg{max-height:82vh}
+.pomTools{position:absolute;inset:24px 30px auto;display:flex;align-items:center;justify-content:space-between;gap:12px;color:#ccccd3;transition:opacity .4s;z-index:2}
+.pomTools:last-child{inset:auto 0 20px;justify-content:center}
+#pomScreen .pomTools button{border-radius:40px;background:#ffffff15;color:white;border:1px solid #ffffff20;padding:9px 18px}
+#pomScreen.still .pomTools:not(:focus-within){opacity:0;pointer-events:none}
+#pomScreen.still,#pomScreen.still .pomDigits{cursor:none}
+#pomForm label{display:flex;align-items:center;justify-content:space-between;margin:15px 0}
+#pomForm input{width:95px}
+@container(max-width:660px){#studio .pomPanel{display:block}#studio .pomDigits{margin-bottom:12px}}
+@media(prefers-reduced-motion:no-preference){.pomChange{transform-box:fill-box;transform-origin:center;animation:pomSwap .32s cubic-bezier(.2,.75,.2,1.25)}}
+@keyframes pomSwap{from{transform:scale(.89) rotate(-4deg);opacity:.65}to{transform:none;opacity:1}}

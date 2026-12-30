@@ -1,0 +1,57 @@
+#page:has(.courseGrid),#page:has(#studio){padding:15px clamp(16px,2.7vw,48px) 48px;scroll-padding-top:24px}
+.courseGrid,#studio{max-width:1280px;margin:0 auto;container-type:inline-size}
+.courseGrid{grid-template-columns:clamp(168px,19vw,240px) minmax(0,1fr);gap:clamp(16px,2vw,36px)}
+.courseGrid .shelf{align-self:start;position:sticky;top:0;max-height:calc(100vh - 155px);overflow:auto;scrollbar-width:thin;padding-right:10px}
+.courseGrid .shelf>.line{padding:4px 4px 15px 10px}
+.courseGrid .shelf>.line button{width:33px;padding:6px;text-align:center;border-radius:50%}
+.courseGrid .shelf>button{display:flex;gap:11px;align-items:center;background:transparent;border:1px solid transparent;padding:11px 9px;margin:0 0 4px;font-size:14px;line-height:1.5;border-radius:13px}
+.courseGrid .shelf>button.chosen,.courseGrid .shelf>button:hover{background:#7398cf20;border-color:#8eafdd35}
+.shelf i{display:grid;place-items:center;width:32px;height:36px;flex:none;color:white;border-radius:6px 10px 10px 6px;background:linear-gradient(120deg,hsl(var(--h) 49% 64%),hsl(var(--h) 47% 40%));box-shadow:inset 3px 0 #ffffff42}
+.courseBody,.studioGrid>*{min-width:0}
+.vista{isolation:isolate;position:relative;overflow:hidden;border-radius:24px;padding:clamp(22px,3vw,42px);color:white;background:#14243c}
+.vista .scenery,.vista:after{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.vista:after{content:"";background:linear-gradient(90deg,#0a203cef,transparent 93%);z-index:-1}
+.vista h2{font-size:clamp(21px,2.4vw,34px);max-width:78%;line-height:1.35;margin:8px 0 22px;text-wrap:balance}
+.vista small{color:white}
+.vista button{background:#10213b54;color:white;backdrop-filter:blur(15px);border:1px solid #ffffff40;font-size:13px;border-radius:30px;padding:8px 15px}
+.vista button:first-child{background:white;color:#172839}
+.shelfTabs{display:flex;gap:clamp(4px,2vw,24px);border-bottom:1px solid var(--line);margin:14px 0}
+.shelfTabs button{background:transparent;margin:0;border-radius:0;color:var(--sub);padding:13px 4px;border-bottom:2px solid transparent}
+.shelfTabs button.on{border-color:var(--blue);color:var(--ink);font-weight:650}
+.shelfTabs sup{margin-left:5px;font-size:11px;opacity:.75}
+.courseBody .actions{display:flex;gap:6px;flex-wrap:wrap}
+.courseBody .actions button,.filmShelf button:not(.courseThumb){font-size:13px;padding:6px 10px;border-radius:9px;margin:2px}
+.filmShelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:18px}
+.filmShelf .unit{display:block;min-width:0;border:0;max-width:480px}
+.filmShelf a{display:block;color:var(--ink);font-weight:600;margin:11px 0 6px;line-height:1.5}
+.filmShelf .courseThumb,#studio .courseThumb{position:relative;display:grid;place-items:center;aspect-ratio:16/9;width:100%;height:auto;overflow:hidden;border-radius:16px;padding:0;margin:0;background:repeating-radial-gradient(ellipse at 100% 140%,transparent 0 10px,#ffffff25 11px 12px),linear-gradient(135deg,#193248,#428e98)}
+.filmShelf .unit:nth-child(even) .courseThumb{background:repeating-radial-gradient(ellipse at 0 130%,transparent 0 12px,#ffffff26 13px 14px),linear-gradient(140deg,#836098,#233457)}
+#studio .modeBar{margin-top:0;gap:4px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+#studio .modeBar button{font-size:14px;background:none;color:var(--sub);box-shadow:none;padding:8px 12px}
+#studio .modeBar button.dark{background:#719ce524;color:var(--blue);font-weight:650;border-radius:24px}
+#studio .modeBar select{margin-left:auto;max-width:min(100%,290px);font-size:14px}
+#studio .focusBar{margin:20px 0;gap:4px}
+#studio .studioGrid{align-items:start;grid-template-columns:minmax(0,1.4fr) minmax(260px,1fr)}
+#studio .sky{position:sticky;top:0}
+#studio .studioGrid:has(.sky)>div:first-child{position:sticky;top:0}
+#studio .topicIntro{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:22px 24px;border-radius:22px;background:linear-gradient(115deg,#7a9cdc18,#5ac2b52c);border:1px solid #8cacc226}
+#studio .topicIntro h2{font-size:clamp(20px,2.2vw,32px);margin:8px 0}
+.topicIntro span,.resumeClip small{font-size:13px;color:var(--sub)}
+.dial{display:grid;place-items:center;background:conic-gradient(#28b9a0 var(--v),#8da8bd30 0);width:72px;height:72px;flex:none;border-radius:50%}
+.dial b{display:grid;place-items:center;background:var(--paper);border-radius:50%;width:60px;height:60px}
+.resumeClip{display:grid;grid-template-columns:42% 1fr;align-items:center;gap:16px;margin:16px 0 24px}
+.resumeClip strong{display:block;margin-top:6px;line-height:1.5}
+.drawer{border-top:1px solid var(--line);padding:15px 0}
+.drawer summary{cursor:pointer;font-weight:550;font-size:15px}
+#studio .scratch{padding:22px;border:1px solid #98aacf36;background:#829cca10;border-radius:22px}
+#studio .scratch h3:first-child{margin-top:0}
+#studio .scratch small{font-size:12px;display:block;margin:6px}
+#studio .scratch textarea{background:#8598ae12;border-color:#8598ae40;font-size:14px}
+@container(max-width:730px){#studio .studioGrid{grid-template-columns:1fr}#studio .studioGrid:has(.sky)>div:first-child{position:static}.vista h2{max-width:100%}}
+@media(max-width:1100px){.courseGrid{grid-template-columns:1fr}.courseGrid .shelf{display:flex;position:static;max-width:100%;overflow-x:auto;gap:6px;padding:0}.courseGrid .shelf>button,.courseGrid .shelf>.line{flex:none;width:auto;max-width:195px;padding:6px}.courseGrid .shelf strong{display:none}.courseGrid .shelf span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+
+#studio #orbit{width:100%;height:auto;aspect-ratio:5/4}
+#page .courseGrid .shelf>button{display:flex;justify-content:flex-start;align-items:center;padding:11px 8px;gap:10px}
+#page .courseGrid .shelf>.line button{width:32px}
+#page .filmShelf .unit:nth-child(odd) button.courseThumb{background:repeating-radial-gradient(ellipse at 100% 140%,transparent 0 10px,#ffffff25 11px 12px),linear-gradient(135deg,#193248,#428e98)}
+@media(max-width:1100px){#page .courseGrid .shelf>button{width:auto;max-width:175px;padding:6px 9px}#page .shelf i{width:26px;height:29px}}

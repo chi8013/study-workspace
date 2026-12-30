@@ -1,0 +1,30 @@
+.courseGrid{display:grid;grid-template-columns:minmax(165px,24%) minmax(0,1fr);gap:26px;margin-top:22px}
+.courseGrid>div:first-child button{width:100%;display:block;height:auto;white-space:normal;text-align:left;padding:12px;margin-bottom:4px}
+.learn small{display:block;margin:5px 0;opacity:.78}
+.learn h3{margin:22px 0 10px}
+.learn a{color:var(--blue);overflow-wrap:anywhere;text-decoration:none}
+.learn .unit{padding:13px 0;border-bottom:1px solid var(--line)}
+.learn button,.task button{margin:3px;max-width:100%;white-space:normal;height:auto;overflow-wrap:anywhere}
+#studyForm{display:grid;gap:16px;margin-top:16px}
+#studyForm input,#studyForm textarea,#studyForm select{display:block;width:100%;margin:6px 0}
+#paper fieldset{margin:24px 0;padding:15px;border:1px solid var(--line);border-radius:18px}
+#paper legend{font-weight:600;line-height:1.7}
+#paper label{display:block;padding:10px;cursor:pointer;border-radius:10px}
+#paper label:has(:checked){background:rgba(64,140,255,.15)}
+#paper input[type=radio]{appearance:auto;width:16px;height:16px;margin-right:7px;vertical-align:middle}
+@media(max-width:900px){.courseGrid{display:block}.courseGrid>div:first-child{display:flex;overflow:auto;margin-bottom:22px}.courseGrid>div:first-child button{min-width:155px}}
+
+.chat .row button,#model+button{white-space:nowrap;flex:none}.chat textarea{min-width:0}.chat .msg{white-space:pre-wrap;overflow-wrap:anywhere}.chat button:disabled{opacity:.55}
+
+dialog:has(#watchFrame){padding:16px 22px;max-height:96dvh}
+dialog:has(#watchFrame) h2{font-size:18px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:0;min-width:0}
+dialog:has(#watchFrame) p{margin:6px 0;font-size:14px;line-height:1.4}
+#watchFrame:not([hidden]){display:block;max-height:calc(96dvh - 202px);background:#111}
+#watchActions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+\n.biliLogin{display:block;background:var(--blue);color:white!important;border-radius:14px;padding:12px 18px;text-decoration:none;text-align:center}#preferredBV{margin:8px 0;width:100%}\n
+#bvHits .bvResult{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:8px 0}
+#bvHits .bvPreview{display:block;text-align:left;flex:1;min-width:0;height:auto;white-space:normal;overflow-wrap:anywhere;background:transparent;color:inherit;padding:6px 4px;line-height:1.5}
+#bvHits .bvPreview:hover{color:var(--blue)}
+#bvHits .bvPreview small{display:block;color:var(--sub);font-size:12px;margin-top:4px}
+#bvHits .bvResult>button:last-child,#videoQuery+button{flex:none;white-space:nowrap}
+#videoQuery{min-width:0}
